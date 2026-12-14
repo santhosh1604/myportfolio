@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-cream: #F3F0E8;
+    --color-navy: #101B29;
+    --color-slate: #26394B;
+    --color-gold: #D1B58A;
+    --color-beige: #B9B4A8;
+    --color-white: #FFFFFF;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #101B29;
+    color: #F3F0E8;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: 'Cormorant Garamond', Georgia, Cambria, serif;
+  }
+}
+
+/* Subtle editorial cream paper grain for StoryBook & cream sections */
+.paper-texture {
+  background-color: #F3F0E8;
+  background-image:
+    radial-gradient(rgba(16, 27, 41, 0.03) 1px, transparent 0),
+    linear-gradient(to right, rgba(16, 27, 41, 0.03), transparent 14%, transparent 86%, rgba(16, 27, 41, 0.03));
+  background-size: 24px 24px, 100% 100%;
+}
+
+.paper-page-left {
+  background-color: #F6F3EC;
+  background-image: linear-gradient(
+    to right,
+    rgba(16, 27, 41, 0.02) 0%,
+    rgba(255, 255, 255, 0.28) 55%,
+    rgba(16, 27, 41, 0.09) 100%
+  );
+}
+
+.paper-page-right {
+  background-color: #F6F3EC;
+  background-image: linear-gradient(
+    to left,
+    rgba(16, 27, 41, 0.02) 0%,
+    rgba(255, 255, 255, 0.28) 55%,
+    rgba(16, 27, 41, 0.09) 100%
+  );
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #101B29;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #26394B;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D1B58A;
+}
+
+/* Hide horizontal scrollbar on curated gallery while keeping scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
